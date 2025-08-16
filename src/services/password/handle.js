@@ -1,0 +1,15 @@
+import permittedCharacters from "./utils/permitted-characters.js";
+
+export default async function handle() {
+  let password = "";
+  let passwordLength = process.env.PASSWORD_LENGTH;
+
+  let characters = await permittedCharacters();
+
+  for (let i = 0; i < passwordLength; i++) {
+    const index = Math.floor(Math.random() * characters.length);
+    password += characters[index];
+  }
+
+  return password;
+}
